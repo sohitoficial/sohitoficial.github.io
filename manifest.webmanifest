@@ -1,0 +1,1 @@
+{"name": "Só Hit", "short_name": "Só Hit", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#05291f", "theme_color": "#05291f", "lang": "pt-BR", "icons": [{"src": "icone.png", "sizes": "180x180", "type": "image/png"}, {"src": "icone-grande.png", "sizes": "1024x1024", "type": "image/png"}]}

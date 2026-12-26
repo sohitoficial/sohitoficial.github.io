@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Só Hit</title>
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<meta name="description" content="Só Hit: grave guias, escreva e cifre letras, ache rimas, veja o ranking das mais tocadas e afine seu instrumento.">
+<meta property="og:title" content="Só Hit"><meta property="og:description" content="O app de quem compõe: guias, letras, cifras, rimas e afinador."><meta property="og:image" content="thumb.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05291f">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Só Hit">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b211a;--dim:#4a6459;--line:#d3e3db;--soft:#e9f5ef;--cover:#05291f;--on:#fff;--on2:#c4e6d7;--red:#c01f35;--redbg:#d3263d;--blue:#0a7443;--ac:#35d67f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1713;--ink:#e9f5ef;--dim:#a0bdb0;--line:#234036;--soft:#152a22;--cover:#0c4433;--on2:#c4e6d7;--red:#ff8d99;--redbg:#d3263d;--blue:#5fe09b;--ac:#35d67f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1713;--ink:#e9f5ef;--dim:#a0bdb0;--line:#234036;--soft:#152a22;--cover:#0c4433;--on2:#c4e6d7;--red:#ff8d99;--redbg:#d3263d;--blue:#5fe09b;--ac:#35d67f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0}h2{font-size:22px}h3{font-size:18px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.b{min-height:46px;padding:0 18px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:600}
+.lk{display:inline-flex;align-items:center;text-decoration:none}.b.p{background:var(--cover);color:var(--on)}.b.r{background:var(--redbg);color:#fff}.b.g{background:var(--ac);color:#05291f}.b:disabled{opacity:.5;cursor:default}
+.t{background:none;border:0;min-height:44px;padding:0 8px;color:var(--blue);font-weight:600}.t.d{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grow{flex:1 1 180px}.dim{color:var(--dim)}.sm{font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-weight:600}.chips [aria-pressed=true]{background:var(--cover);border-color:var(--cover);color:var(--on)}
+@media(max-width:600px){.rola{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}.rola button{flex:none}}label{display:grid;gap:4px;font-weight:600;font-size:14px}
+header{background:var(--cover);color:var(--on);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;gap:10px;align-items:center}
+header h1{font-size:28px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sv{font-size:14px;color:var(--on2)}
+#palavra{height:36px;display:block}header h1{line-height:36px}#marca{height:30px;width:34px;flex:none;margin:-4px 0}#volta{background:none;border:0;color:var(--on);min-width:44px;height:44px;margin:-6px 0 -6px -10px}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}section{max-width:980px;margin:auto;padding:18px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#aviso{background:var(--redbg);color:#fff;padding:10px 16px;font-size:15px}
+nav{display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:13px;font-weight:600;color:var(--dim);text-decoration:none;position:relative}
+nav a[aria-current]{color:var(--blue);box-shadow:inset 0 3px var(--blue)}svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on::after{content:"";position:absolute;top:7px;right:calc(50% - 18px);width:10px;height:10px;border-radius:5px;background:var(--redbg)}
+@media(min-width:900px){body{display:grid;grid-template:"h h" auto "a a" auto "n m" minmax(0,1fr)/150px minmax(0,1fr)}header{grid-area:h}#aviso{grid-area:a}main{grid-area:m}nav{grid-area:n;flex-direction:column;border:0;border-right:1px solid var(--line);padding-top:12px}nav a{flex:none;padding:12px 0}nav a[aria-current]{box-shadow:inset 4px 0 var(--blue)}nav a.on::after{top:10px}}
+.item{border-bottom:1px solid var(--line);padding:12px 0}.item>.row{flex-wrap:nowrap}.nome{flex:1;text-align:left;background:none;border:0;padding:4px 0;min-height:44px}.nome b{display:block;font-size:17px;overflow-wrap:anywhere}.item audio{width:100%;margin-top:8px;display:block}
+.vazio{padding:28px 20px;background:var(--soft);border-radius:10px;display:grid;gap:12px;justify-items:start}
+dialog{border:0;border-radius:14px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:86vh;overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(2,20,14,.6)}dialog form,dialog>div{display:grid;gap:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><button id="volta" aria-label="Voltar" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><svg id="marca" viewBox="0 0 429 400" aria-hidden="true"><g transform="translate(63 0) skewX(-9)"><g fill="#35d67f"><path d="M66.8 14.7L158.8 0V322.5H66.8Z"/><ellipse cx="79.4" cy="335.6" rx="82" ry="61" transform="rotate(-22 79.4 335.6)"/><path d="M272.8 14.7L364.8 0V322.5H272.8Z"/><ellipse cx="285.4" cy="335.6" rx="82" ry="61" transform="rotate(-22 285.4 335.6)"/><path d="M156.77768999715903 150.0L274.77768999715903 131.1V213.9L156.77768999715903 232.8Z"/></g></g></svg><h1 id="tit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -30 1353 434" id="palavra" role="img" aria-label="Só Hit"><g transform="translate(63.4 0) skewX(-9)"><path fill="#fff" d="M242 0H121.5A121.5 121.5 0 0 0 121.5 243.0H128.5A35.5 35.5 0 0 1 128.5 314H6V400H128.5A121.5 121.5 0 0 0 128.5 157.0H121.5A35.5 35.5 0 0 1 121.5 86H242Z"/><path fill="#fff" fill-rule="evenodd" d="M272 252a148 148 0 1 0 296 0a148 148 0 1 0 -296 0ZM358 252a62 62 0 1 0 124 0a62 62 0 1 0 -124 0Z"/><path fill="#fff" d="M406 76L446 -22H542L472 76Z"/><g fill="#35d67f"><path d="M681.3 13.8L767.3 0V328.0H681.3Z"/><ellipse cx="693.6" cy="340.0" rx="76" ry="57" transform="rotate(-22 693.6 340.0)"/><path d="M877.3 13.8L963.3 0V328.0H877.3Z"/><ellipse cx="889.6" cy="340.0" rx="76" ry="57" transform="rotate(-22 889.6 340.0)"/><path d="M765.2601213869917 150.0L879.2601213869917 131.8V209.2L765.2601213869917 227.4Z"/></g><path fill="#fff" d="M993.2601213869917 125.76L1079.2601213869916 112V400H993.2601213869917ZM993.2601213869917 13.76L1079.2601213869916 0V74L993.2601213869917 87.76Z"/><path fill="#fff" d="M1133.2601213869916 33.76L1219.2601213869916 20V303a11 11 0 0 0 11 11H1289.2601213869916V400H1230.2601213869916A97 97 0 0 1 1133.2601213869916 303Z"/><path fill="#fff" d="M1107.2601213869916 112H1289.2601213869916V185.95999999999998H1107.2601213869916Z"/></g></svg></h1><span id="sv" role="status"></span></header>
+<div id="aviso" role="status" hidden></div>
+<main id="main">
+
+<style>.pastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px 12px;padding-top:8px}
+.pasta{position:relative;border:0;text-align:left;padding:14px 12px 12px;min-height:84px;border-radius:2px 10px 10px 10px;background:var(--soft);font-weight:700;display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:anywhere}
+.pasta::before{content:"";position:absolute;left:0;top:-8px;width:46%;height:9px;background:inherit;border-radius:6px 6px 0 0}.pasta span{font-weight:400;font-size:14px;color:var(--dim)}.pasta[aria-pressed=true]{background:var(--cover);color:var(--on)}.pasta[aria-pressed=true] span{color:var(--on2)}.pasta.nova{background:none;border:2px dashed var(--line);color:var(--blue)}.pasta.nova::before{display:none}</style>
+<section id="v-musicas">
+<div class="row"><button class="b p" style="flex:1 1 130px" id="novaLetra">Escrever letra</button><button class="b g" style="flex:1 1 130px" id="irGravar">Gravar guia</button></div>
+<div class="vazio" id="instala" hidden><h2>Antes de começar</h2><p>Suas músicas ficam salvas só neste aparelho. No iPhone, toque em Compartilhar no Safari e em Adicionar à Tela de Início, e use sempre pelo ícone, para o celular não apagar nada. Baixe suas guias importantes para ter cópia.</p><button class="b" id="instalaok">Entendi</button></div>
+<div class="pastas" id="pastas"></div>
+<div class="row" id="pastaAcoes" hidden><h2 class="grow" id="pastaNome"></h2><button class="t" id="renPasta">Renomear pasta</button><button class="t d" id="delPasta">Apagar pasta</button></div>
+<input id="busca" type="search" placeholder="Buscar por nome, trecho da letra ou estilo" aria-label="Buscar nas minhas músicas">
+<div id="lista"><p class="dim">Abrindo suas músicas…</p></div>
+</section>
+
+<style>#folha{border-left:2px solid var(--ac);padding-left:14px}#txt{border:0;padding:0;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);line-height:32px;font-size:18px;min-height:420px;resize:none;border-radius:0;display:block;overflow:hidden}
+.cif{font-size:18px;overflow-wrap:anywhere}.cif .l{min-height:44px;display:flex;flex-wrap:wrap;align-items:flex-end;min-height:30px}.cif .pd{display:inline-flex;align-items:flex-end;background:none;border:0;padding:0;border-radius:4px}.cif .pc{display:inline-flex;flex-direction:column;align-items:flex-start;white-space:pre}.cif .pc i{font:700 16px/20px Figtree,sans-serif;color:var(--blue);min-height:20px;padding-right:5px}.cif button.pd{min-height:46px}.cif button.pd:hover{background:var(--soft)}#cif .l{position:relative;padding-right:40px}.cif .mais{position:absolute;right:0;bottom:0;color:var(--dim);border:0;background:none;width:40px;height:44px}.cif button.pd+.mais{color:var(--blue)}.cif .sec{font:700 16px/1.4 Gabarito,sans-serif;color:var(--dim);padding-top:16px}</style>
+<section id="v-letra">
+<div class="row"><input id="lnome" class="grow" aria-label="Nome da música" placeholder="Nome da música" style="font:700 20px Gabarito,sans-serif;flex-basis:100%">
+<label style="flex:1 1 90px">Tom<select id="ltom"></select></label><label style="flex:1 1 90px">Estilo<select id="lgen"></select></label><label style="flex:1 1 90px">Pasta<select id="lpasta"></select></label></div>
+<div class="chips"><button id="mEsc" aria-pressed="true">Escrever</button><button id="mCif" aria-pressed="false">Cifrar</button></div>
+<div class="row" id="fEsc"><button class="b" data-sec="Verso">Verso</button><button class="b" data-sec="Pré-refrão">Pré-refrão</button><button class="b" data-sec="Refrão">Refrão</button><button class="b" data-sec="Ponte">Ponte</button><button class="b p" id="rimar">Rimar palavra</button></div>
+<div class="row" id="fCif" hidden><span class="dim" style="flex:1 1 260px">Toque na palavra para pôr o acorde.</span><button class="b" id="tMenos" aria-label="Descer meio tom">−½ tom</button><button class="b" id="tMais" aria-label="Subir meio tom">+½ tom</button></div>
+<div id="folha"><textarea id="txt" aria-label="Letra da música" placeholder="Comece a escrever aqui…"></textarea><div id="cif" class="cif" hidden></div></div>
+<div class="row"><button class="b p" id="compL">Compartilhar</button><button class="b" id="copiar">Copiar letra cifrada</button><button class="b" id="baixarL">Baixar letra</button><button class="t d" id="delLetra">Apagar música</button></div>
+<div><div class="row"><h2 class="grow">Guias desta música</h2><button class="b g" id="gravarDesta">Gravar guia</button></div><div id="lrecs"></div></div>
+</section>
+
+<section id="v-parte">
+<div><h2 id="pnome" style="font-size:28px;overflow-wrap:anywhere"></h2><p id="pdet" class="dim"></p></div>
+<div id="penvio" class="vazio"><h3>Como mandar para alguém</h3><p>Primeiro libere o acesso da pessoa em Compartilhar, no topo da página. Depois mande o link.</p><div class="row"><a class="b p lk" id="pzap" href="#" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="b" id="pcopl">Copiar link</button></div><p id="plinkt" class="sm dim" style="overflow-wrap:anywhere"></p></div>
+<div id="psons"></div><div id="pcif" class="cif"></div>
+<div class="row"><button class="b p" id="pguarda">Copiar para minhas músicas</button><button class="t d" id="ptira">Parar de compartilhar</button></div>
+</section>
+
+<style>#grav{background:var(--cover);color:var(--on);border-radius:14px;padding:22px 18px;display:grid;gap:14px;justify-items:center}#tempo{font:700 64px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}#onda{width:100%;height:90px;display:block;color:#fff}
+#bgrav{width:84px;height:84px;border-radius:42px;border:4px solid #fff;background:var(--redbg);display:grid;place-items:center}#bgrav::before{content:"";width:30px;height:30px;border-radius:15px;background:#fff}#bgrav.on::before{border-radius:4px}#grav .b{background:#fff;color:#05291f}#grav p{color:var(--on2);text-align:center}</style>
+<section id="v-gravar">
+<label>Letra na tela enquanto grava<select id="gsong"></select></label>
+<div id="grav"><canvas id="onda" aria-hidden="true"></canvas><div id="tempo">0:00</div><div class="row"><button id="bgrav" aria-label="Gravar"></button><button class="b" id="pausa" hidden>Pausar</button></div><p id="gmsg" role="status">Toque no botão vermelho para gravar.</p></div>
+<div id="salvar" class="vazio" hidden><h2>Salvar guia</h2><audio id="prev" controls style="width:100%"></audio><label style="width:100%">Nome<input id="gnome"></label><label style="width:100%">Pasta<select id="gpasta"></select></label><div class="row"><button class="b p" id="gsalvar">Salvar guia</button><button class="b" id="gbaixar">Baixar áudio</button><button class="t d" id="gdesc">Descartar</button></div></div>
+<div class="row"><p class="grow dim">Já tem a guia gravada no celular? Traga o arquivo para cá.</p><button class="b" id="importar">Importar áudio</button><input id="arq" type="file" accept="audio/*,.m4a,.mp3,.wav" hidden></div>
+<div id="gletra" class="cif"></div>
+</section>
+
+<style>.rs{display:flex;flex-wrap:wrap;gap:8px}.rs button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--soft);font-size:17px;font-weight:600}.grupo{display:grid;gap:10px}</style>
+<section id="v-rimas">
+<form id="frima" class="row"><input id="rpal" class="grow" placeholder="Digite uma palavra" aria-label="Palavra para rimar" autocapitalize="none" autocomplete="off"><button class="b p">Rimar</button></form>
+<div id="rres"></div>
+</section>
+
+<style>.pos{font:700 26px/1 Gabarito,sans-serif;width:44px;color:var(--dim);font-variant-numeric:tabular-nums;flex:none}.pos.top{color:var(--blue);font-size:34px}</style>
+<section id="v-ranking">
+<div class="chips" id="pbase"></div>
+<div class="chips rola" id="pcat" aria-label="Categorias"></div>
+<input id="pbusca" type="search" placeholder="Buscar música ou artista" aria-label="Buscar no ranking">
+<div class="row"><p id="pinfo" class="grow dim sm"></p><button class="b" id="pvivo" hidden></button></div>
+<div id="plista"></div>
+</section>
+
+<style>.ficha{display:grid;gap:18px}.ficha .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.ficha ul{margin:6px 0 0;padding-left:20px}.destq{background:var(--cover);color:var(--on);border-radius:12px;padding:18px;display:grid;gap:8px}.ficha a{color:var(--blue)}</style>
+<section id="v-artistas">
+<form id="fart" class="row"><input id="anome" class="grow" placeholder="Nome da dupla ou cantor" aria-label="Nome da dupla ou cantor"><button class="b p" id="abtn">Ver no ranking</button></form>
+<p id="amsg" role="status" hidden></p>
+<div id="aficha" class="ficha"></div>
+<div class="grupo" id="asalvos"></div>
+<div class="grupo"><h2>Mais presentes no ranking das rádios</h2><div class="rs" id="atop"></div></div>
+</section>
+
+<style>#afin{background:var(--cover);color:var(--on);border-radius:14px;padding:18px;display:grid;justify-items:center;gap:6px}#dial{width:min(100%,420px);display:block}#nota{font:700 76px/1 Gabarito,sans-serif}#dica{font-weight:600;font-size:18px;text-align:center}#afin .b{background:#fff;color:#05291f;margin-top:8px}.cordas{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:10px}.cordas button{min-height:70px;border:2px solid transparent;border-radius:10px;background:var(--soft);font:700 24px/1.1 Gabarito,sans-serif}.cordas span{display:block;font:400 14px Figtree,sans-serif;color:var(--dim)}.cordas .on{border-color:var(--blue)}</style>
+<section id="v-afinador">
+<label>Instrumento e afinação<select id="afsel"></select></label>
+<div id="afin"><svg id="dial" viewBox="0 0 400 190" aria-hidden="true"><g id="marcas"></g><rect x="184" y="6" width="32" height="26" rx="4" fill="#fff" opacity=".25"/><line id="agulha" x1="200" y1="185" x2="200" y2="30" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(0 200 185)"/><circle cx="200" cy="185" r="13" fill="#fff"/></svg><div id="nota">–</div><p id="dica" role="status">Ligue o microfone e toque uma corda.</p><button class="b" id="afbtn">Ligar afinador</button></div>
+<h2>Ouvir a nota de cada corda</h2><div class="cordas" id="cordas"></div>
+</section>
+</main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script src="rimas.js"></script><script src="paradas.js"></script><script src="app.js"></script>
+</body></html>
